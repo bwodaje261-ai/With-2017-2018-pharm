@@ -110,3 +110,208 @@
                 "<b>A (ስህተት - Thiazide Diuretic):</b> <b>ለምን ስህተት ሆነ? (Why is it wrong?)፦</b> የኩላሊት ስራ (eGFR) ከ 30 mL/min በታች ሲወርድ Thiazide diuretics ውጤታማነታቸውን ስለሚያጡ ለዚህ ታካሚ አይሰራም። (When kidney function or eGFR drops below 30 mL/min, thiazide diuretics lose their efficacy and do not work for this patient.) <b>ተግባሩና አገልግሎቱ (Function & Use)፦</b> ሃይድሮክሎሮታያዛይድ (Hydrochlorothiazide) በኩላሊት Distal Convoluted Tubule (DCT) ላይ ሶዲየም እና ክሎራይድ እንዳይመለሱ በማድረግ ቀላል የደም ግፊትን (Hypertension) ለመቆጣጠር ያገለግላል። (Hydrochlorothiazide inhibits sodium and chloride reabsorption in the kidney's Distal Convoluted Tubule to control mild hypertension.)",
                 "<b>B (ትክክለኛ መልስ - Loop Diuretic):</b> <b>ለምን ትክክል ሆነ? (Why is it right?)፦</b> የኩላሊት አቅም (eGFR < 30 mL/min) በእጅጉ በቀነሰበት ሁኔታ እንኳን ውጤታማ ሆኖ እብጠትን (Edema) ማስወገድ የሚችል ብቸኛው ጠንካራ የዳዩሬቲክ አይነት ነው። (It is the only potent diuretic class that remains effective in removing edema even when kidney function is severely reduced with eGFR < 30 mL/min.) <b>ተግባሩና አገልግሎቱ (Function & Use)፦</b> ፉሮሴማይድ (Furosemide) በ Loop of Henle ላይ የሚገኘውን Na+/K+/2Cl- cotransporter በመዝጋት ከፍተኛ መጠን ያለው ፈሳሽና ጨው በሽንት እንዲወገድ ያደርጋል። (Furosemide blocks the Na+/K+/2Cl- cotransporter in the Loop of Henle to promote excretion of large amounts of fluid and salt in urine.)",
                 "<b>C (ስህተት - Potassium-Sparing Diuretic):</b> <b>ለምን ስህተት ሆነ? (Why is it wrong?)፦</b> eGFR ከ 30 በታች በሆነ ታካሚ ላይ ለከፍተኛ የፖታስየም መጠን መጨመር (Life-threatening Hyperkalemia) ስለሚያጋልጥና ለፈጣን እብጠት ማስወገጃነት አቅሙ ደካማ ስለሆነ አይመረጥም። (In patients with eGFR below 30, it exposes the patient to life-threatening hyperkalemia and has weak potency for rapid edema removal.) <b>ተግባሩና አገልግሎቱ (Function & Use)፦</b> ስፓይሮኖላክቶን (Spironolactone) የአልዶስቴሮን ተቀባይን (Aldosterone receptor) በመዝጋት ፖታስየም ሳይባክን ፈሳሽ እንዲወጣና የልብ ድካም ሞትን ለመቀነስ ያገለግላል። (Spironolactone blocks aldosterone receptors to excrete fluid without losing potassium and helps reduce heart failure mortality.)",
+
+    <script>
+    var defaultQuestions = [
+        {
+            round: 1,
+            domain: "Pharmaceutical Care & Clinical Pharmacy",
+            q: "1. A 62-year-old male with type 2 diabetes mellitus and hypertension has an eGFR of 38 mL/min/1.73m² (Normal: ≥90 mL/min/1.73m²) and UACR of 350 mg/g (Normal: <30 mg/g). Which antihypertensive agent slows CKD progression?",
+            options: ["A. Amlodipine 5 mg daily", "B. Lisinopril 10 mg daily", "C. Metoprolol 50 mg daily", "D. Chlorthalidone 25 mg daily"],
+            answer: 1,
+            details: [
+                "<b>A (ስህተት - CCB):</b> አምሎዲፒን ግፊት ቢቀንስም የኩላሊት ፕሮቲን መፍሰስን (Proteinuria) አያስቆምም። (Amlodipine does not reduce intraglomerular pressure or proteinuria.)",
+                "<b>B (ትክክለኛ መልስ - ACEI):</b> ሊሲኖፕሪል በኩላሊት ውስጥ ያለውን ግፊት በመቀነስ የስኳር ህመም የኩላሊት ጉዳትን ያዘገያል። (Lisinopril reduces intraglomerular pressure and slows diabetic nephropathy.)",
+                "<b>C (ስህተት - Beta-Blocker):</b> ለኩላሊት ጥበቃ ቀዳሚ ምርጫ አይደለም። (Not first-line for renal protection.)",
+                "<b>D (ስህተት - Diuretic):</b> ቀጥተኛ የፕሮቲን መከላከያ አቅም የለውም። (Lacks direct antiproteinuric protection.)"
+            ]
+        }
+    ];
+
+    var questionBank = JSON.parse(localStorage.getItem('pharmacy_ehple_bank')) || defaultQuestions;
+    var currentRound = 1;
+    var currentIndex = 0;
+    var score = 0;
+    var answeredMap = {};
+    var timeLeft = 9000;
+
+    function getRoundQuestions() {
+        return questionBank.filter(function(item) {
+            return Number(item.round) === currentRound;
+        });
+    }
+
+    function selectRound(r) {
+        currentRound = r;
+        currentIndex = 0;
+        var btns = document.querySelectorAll('.round-btn');
+        btns.forEach(function(b, idx) {
+            b.classList.toggle('active', idx + 1 === r);
+        });
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        var list = getRoundQuestions();
+        var jump = document.getElementById('jumpSelect');
+        jump.innerHTML = '';
+
+        if (list.length === 0) {
+            document.getElementById('qCounter').innerText = "Question: 0 / 0";
+            document.getElementById('domainTag').innerText = "Round " + currentRound + " (ባዶ)";
+            document.getElementById('questionText').innerText = "በዚህ ዙር ገና ጥያቄ አልገባም። ከታች ያለውን Import ሳጥን ተጠቅመው ጥያቄ ያስገቡ።";
+            document.getElementById('optionsList').innerHTML = '';
+            document.getElementById('explanationBox').style.display = 'none';
+            document.getElementById('prevBtn').disabled = true;
+            document.getElementById('nextBtn').disabled = true;
+            return;
+        }
+
+        if (currentIndex >= list.length) currentIndex = 0;
+
+        list.forEach(function(_, i) {
+            var opt = document.createElement('option');
+            opt.value = i;
+            opt.text = "ጥያቄ " + (i + 1);
+            if (i === currentIndex) opt.selected = true;
+            jump.appendChild(opt);
+        });
+
+        var qObj = list[currentIndex];
+        document.getElementById('qCounter').innerText = "Question: " + (currentIndex + 1) + " / " + list.length + " (Max 100)";
+        document.getElementById('domainTag').innerText = qObj.domain || "Pharmacy EHPLE";
+        document.getElementById('questionText').innerText = qObj.q;
+
+        var optContainer = document.getElementById('optionsList');
+        optContainer.innerHTML = '';
+        var key = currentRound + "_" + currentIndex;
+        var userChoice = answeredMap[key];
+
+        qObj.options.forEach(function(optText, idx) {
+            var btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = optText;
+            if (userChoice !== undefined) {
+                btn.disabled = true;
+                if (idx === qObj.answer) btn.classList.add('selected-correct');
+                else if (idx === userChoice) btn.classList.add('selected-wrong');
+            }
+            btn.onclick = function() { checkAnswer(idx); };
+            optContainer.appendChild(btn);
+        });
+
+        var expBox = document.getElementById('explanationBox');
+        var expContent = document.getElementById('explanationContent');
+        if (userChoice !== undefined) {
+            expBox.style.display = 'block';
+            expContent.innerHTML = (qObj.details || []).map(function(d) {
+                return '<div class="opt-detail">' + d + '</div>';
+            }).join('');
+        } else {
+            expBox.style.display = 'none';
+        }
+
+        document.getElementById('prevBtn').disabled = currentIndex === 0;
+        document.getElementById('nextBtn').disabled = currentIndex === list.length - 1;
+    }
+
+    function checkAnswer(selectedIdx) {
+        var list = getRoundQuestions();
+        var qObj = list[currentIndex];
+        var key = currentRound + "_" + currentIndex;
+        if (answeredMap[key] !== undefined) return;
+        answeredMap[key] = selectedIdx;
+        if (selectedIdx === qObj.answer) {
+            score++;
+            document.getElementById('scoreDisplay').innerText = "Score: " + score;
+        }
+        renderQuestion();
+    }
+
+    function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(); } }
+    function nextQuestion() {
+        var list = getRoundQuestions();
+        if (currentIndex < list.length - 1) { currentIndex++; renderQuestion(); }
+    }
+    function jumpToQuestion(val) { currentIndex = Number(val); renderQuestion(); }
+
+    function clearInput() {
+        document.getElementById('jsonInput').value = '';
+        document.getElementById('importMsg').innerText = '';
+    }
+
+    function importUniqueQuestions() {
+        var raw = document.getElementById('jsonInput').value.trim();
+        var msg = document.getElementById('importMsg');
+        if (!raw) {
+            msg.style.color = '#dc2626';
+            msg.innerText = '❌ እባክዎ መጀመሪያ ጥያቄዎቹን Paste ያድርጉ።';
+            return;
+        }
+        try {
+            var incoming = JSON.parse(raw);
+            if (!Array.isArray(incoming)) throw new Error("Not an array");
+
+            var added = 0;
+            var duplicates = 0;
+            var limitReached = 0;
+
+            incoming.forEach(function(item) {
+                if (!item.q || !Array.isArray(item.options) || typeof item.answer !== 'number') return;
+                var targetRound = Number(item.round) || currentRound;
+                item.round = targetRound;
+
+                var roundCount = questionBank.filter(function(q) { return Number(q.round) === targetRound; }).length;
+                if (roundCount >= 100) {
+                    limitReached++;
+                    return;
+                }
+
+                var cleanNew = item.q.replace(/^\d+\.\s*/, '').trim().toLowerCase();
+                var exists = questionBank.some(function(existing) {
+                    var cleanOld = existing.q.replace(/^\d+\.\s*/, '').trim().toLowerCase();
+                    return cleanOld === cleanNew;
+                });
+
+                if (exists) {
+                    duplicates++;
+                } else {
+                    questionBank.push(item);
+                    added++;
+                }
+            });
+
+            localStorage.setItem('pharmacy_ehple_bank', JSON.stringify(questionBank));
+            msg.style.color = '#16a34a';
+            msg.innerText = '✅ ' + added + ' አዲስ ጥያቄዎች ገብተዋል! (ተመሳሳይ የነበሩ ' + duplicates + ' ተወግደዋል' + (limitReached > 0 ? '፣ 100 ስለሞላ ' + limitReached + ' ቀርተዋል' : '') + ')';
+            document.getElementById('jsonInput').value = '';
+            renderQuestion();
+        } catch (e) {
+            msg.style.color = '#dc2626';
+            msg.innerText = '❌ የ JSON አጻጻፉ ትክክል አይደለም። መጀመሪያ [ እና መጨረሻ ] መኖሩን ያረጋግጡ።';
+        }
+    }
+
+    function exportQuestions() {
+        var jsonStr = JSON.stringify(questionBank, null, 2);
+        document.getElementById('jsonInput').value = jsonStr;
+        var msg = document.getElementById('importMsg');
+        msg.style.color = '#0f766e';
+        msg.innerText = '📤 ሁሉም (' + questionBank.length + ') ጥያቄዎች ወደ ሳጥኑ ወጥተዋል፤ ኮፒ አድርገው ያስቀምጡ።';
+    }
+
+    setInterval(function() {
+        if (timeLeft > 0) {
+            timeLeft--;
+            var h = String(Math.floor(timeLeft / 3600)).padStart(2, '0');
+            var m = String(Math.floor((timeLeft % 3600) / 60)).padStart(2, '0');
+            var s = String(timeLeft % 60).padStart(2, '0');
+            document.getElementById('timerDisplay').innerText = '⏱ ' + h + ':' + m + ':' + s;
+        }
+    }, 1000);
+
+    renderQuestion();
+</script>
+</body>
+</html>
+            
