@@ -92,3 +92,44 @@
         <div id="importMsg" style="font-size:0.8rem; font-weight:bold; margin-top:6px;"></div>
     </details>
 </div>
+
+<script>
+    var questionBank = [
+        {
+            round: 1,
+            domain: "Pharmaceutical Care & Clinical Pharmacy",
+            q: "A 58-year-old male with chronic heart failure (HFrEF, LVEF 30%) and Stage 4 chronic kidney disease (eGFR 22 mL/min/1.73m²) presents with worsening peripheral edema. Which diuretic is most appropriate for effective fluid removal in this patient?",
+            options: [
+                "A. Hydrochlorothiazide 25 mg PO daily",
+                "B. Furosemide 40 mg PO twice daily",
+                "C. Spironolactone 25 mg PO daily",
+                "D. Acetazolamide 250 mg PO daily"
+            ],
+            answer: 1,
+            details: [
+                "<b>A (ስህተት - Thiazide Diuretic):</b> <b>ለምን ስህተት ሆነ? (Why is it wrong?)፦</b> የኩላሊት ስራ (eGFR) ከ 30 mL/min በታች ሲወርድ Thiazide diuretics ውጤታማነታቸውን ስለሚያጡ ለዚህ ታካሚ አይሰራም። (When kidney function or eGFR drops below 30 mL/min, thiazide diuretics lose their efficacy and do not work for this patient.) <b>ተግባሩና አገልግሎቱ (Function & Use)፦</b> ሃይድሮክሎሮታያዛይድ (Hydrochlorothiazide) በኩላሊት Distal Convoluted Tubule (DCT) ላይ ሶዲየም እና ክሎራይድ እንዳይመለሱ በማድረግ ቀላል የደም ግፊትን (Hypertension) ለመቆጣጠር ያገለግላል። (Hydrochlorothiazide inhibits sodium and chloride reabsorption in the kidney's Distal Convoluted Tubule to control mild hypertension.)",
+                "<b>B (ትክክለኛ መልስ - Loop Diuretic):</b> <b>ለምን ትክክል ሆነ? (Why is it right?)፦</b> የኩላሊት አቅም (eGFR < 30 mL/min) በእጅጉ በቀነሰበት ሁኔታ እንኳን ውጤታማ ሆኖ እብጠትን (Edema) ማስወገድ የሚችል ብቸኛው ጠንካራ የዳዩሬቲክ አይነት ነው። (It is the only potent diuretic class that remains effective in removing edema even when kidney function is severely reduced with eGFR < 30 mL/min.) <b>ተግባሩና አገልግሎቱ (Function & Use)፦</b> ፉሮሴማይድ (Furosemide) በ Loop of Henle ላይ የሚገኘውን Na+/K+/2Cl- cotransporter በመዝጋት ከፍተኛ መጠን ያለው ፈሳሽና ጨው በሽንት እንዲወገድ ያደርጋል። (Furosemide blocks the Na+/K+/2Cl- cotransporter in the Loop of Henle to promote excretion of large amounts of fluid and salt in urine.)",
+                "<b>C (ስህተት - Potassium-Sparing Diuretic):</b> <b>ለምን ስህተት ሆነ? (Why is it wrong?)፦</b> eGFR ከ 30 በታች በሆነ ታካሚ ላይ ለከፍተኛ የፖታስየም መጠን መጨመር (Life-threatening Hyperkalemia) ስለሚያጋልጥና ለፈጣን እብጠት ማስወገጃነት አቅሙ ደካማ ስለሆነ አይመረጥም። (In patients with eGFR below 30, it exposes the patient to life-threatening hyperkalemia and has weak potency for rapid edema removal.) <b>ተግባሩና አገልግሎቱ (Function & Use)፦</b> ስፓይሮኖላክቶን (Spironolactone) የአልዶስቴሮን ተቀባይን (Aldosterone receptor) በመዝጋት ፖታስየም ሳይባክን ፈሳሽ እንዲወጣና የልብ ድካም ሞትን ለመቀነስ ያገለግላል። (Spironolactone blocks aldosterone receptors to excrete fluid without losing potassium and helps reduce heart failure mortality.)",
+                "<b>D (ስህተት - Carbonic Anhydrase Inhibitor):</b> <b>ለምን ስህተት ሆነ? (Why is it wrong?)፦</b> የሽንት ማስወገድ አቅሙ በጣም ደካማ ስለሆነና Metabolic acidosis ስለሚያስከትል ለልብ ድካም እብጠት አይውልም። (Its diuretic potency is very weak and it causes metabolic acidosis, so it is not used for heart failure edema.) <b>ተግባሩና አገልግሎቱ (Function & Use)፦</b> አሴታዞላማይድ (Acetazolamide) በ Proximal Tubule ላይ ባይካርቦኔት እንዳይመለስ በማድረግ የዓይን ግፊትን (Glaucoma) ለመቀነስ እና ለተራራ ህመም (Altitude sickness) ያገለግላል። (Acetazolamide inhibits bicarbonate reabsorption in the Proximal Tubule to reduce intraocular pressure in glaucoma and treat altitude sickness.)"
+            ]
+        },
+        {
+            round: 1,
+            domain: "Pharmacology & Toxicology",
+            q: "A patient treated for acute organophosphate pesticide poisoning receives Atropine. Which clinical sign best indicates that adequate atropinization has been achieved?",
+            options: [
+                "A. Constricted pupils (Miosis)",
+                "B. Drying of bronchial secretions and clear lung sounds",
+                "C. Bradycardia (Heart rate < 60 bpm)",
+                "D. Increased salivation and lacrimation"
+            ],
+            answer: 1,
+            details: [
+                "<b>A (ስህተት - Miosis):</b> <b>ለምን ስህተት ሆነ? (Why is it wrong?)፦</b> አትሮፒን በበቂ ሁኔታ ሲሰጥ ዓይን ይሰፋል (Mydriasis) እንጂ አይጠብም፤ ስለዚህ Miosis መኖሩ መድኃኒቱ ገና አለመስራቱን ያሳያል። (When atropine is given adequately, pupils dilate or show mydriasis rather than constricting; persistent miosis indicates the drug has not yet worked sufficiently.) <b>ተግባሩና አገልግሎቱ (Function & Use)፦</b> የዓይን ብሌን መጥበብ (Miosis) በኦርጋኖፎስፌት መመረዝ (Cholinergic excess) ወቅት የሚከሰት የመመረዝ ምልክት ነው። (Constriction of the pupils or miosis is a toxic sign caused by cholinergic excess during organophosphate poisoning.)",
+                "<b>B (ትክክለኛ መልስ - Bronchodilation & Drying):</b> <b>ለምን ትክክል ሆነ? (Why is it right?)፦</b> በኦርጋኖፎስፌት መመረዝ ዋናው የሞት መንስኤ በሳንባ ውስጥ የሚጠራቀም ፈሳሽ (Bronchorrhea) እና የመተንፈሻ ቧንቧ መጥበብ ስለሆነ፣ የሳንባ ፈሳሽ መድረቅና መተንፈስ መስተካከል የመድኃኒቱን ትክክለኛ መጠን መድረስ ያረጋግጣል። (Since the main cause of death in organophosphate poisoning is fluid accumulation in the lungs or bronchorrhea and airway narrowing, drying of lung secretions and clear breathing confirm adequate atropine dosing.) <b>ተግባሩና አገልግሎቱ (Function & Use)፦</b> አትሮፒን (Atropine) የ Muscarinic receptors ተቀባዮችን በመዝጋት ከመጠን በላይ የሆነውን የ Acetylcholine ተጽዕኖ ያስቆማል። (Atropine blocks muscarinic receptors to stop the excessive action of acetylcholine.)",
+                "<b>C (ስህተት - Bradycardia):</b> <b>ለምን ስህተት ሆነ? (Why is it wrong?)፦</b> በቂ አትሮፒን ሲሰጥ የልብ ምት ከ 80–100 bpm በላይ ከፍ ይላል (Tachycardia) እንጂ ዝቅ አይልም። (When adequate atropine is administered, the heart rate rises above 80–100 bpm causing tachycardia rather than slowing down.) <b>ተግባሩና አገልግሎቱ (Function & Use)፦</b> የልብ ምት መቀነስ (Bradycardia) የ Vagus nerve መነቃቃት (Cholinergic toxicity) ውጤት ነው። (Slowing of the heart rate or bradycardia is a result of vagus nerve stimulation from cholinergic toxicity.)",
+                "<b>D (ስህተት - Salivation & Lacrimation):</b> <b>ለምን ስህተት ሆነ? (Why is it wrong?)፦</b> አትሮፒን እነዚህን ፈሳሾች ሙሉ በሙሉ ማድረቅ አለበት። (Atropine must completely dry up these excessive secretions.) <b>ተግባሩና አገልግሎቱ (Function & Use)፦</b> ከመጠን በላይ ምራቅ እና እንባ መፍሰስ የ SLUDGE ምልክቶች ሲሆኑ መርዙ ገና ሰውነትን እያጠቃ መሆኑን ያሳያሉ። (Excessive salivation and lacrimation are signs of SLUDGE syndrome showing that the poison is still affecting the body.)"
+            ]
+        },
+
+    
